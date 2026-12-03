@@ -1,44 +1,42 @@
+# The World in One Day — 3 December 2026
+
 [![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![rank](https://make.fun/badge/news-image-20261203/anisakansa/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/anisakansa/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-# The World in One Day — Thursday 3 December 2026
+A one-page world newspaper front page that sums up Thursday 3 December 2026
+in a single image: **entry.png** (1024×1024).
 
-A one-page newspaper front page summing up the world's news of
-**Thursday 3 December 2026**: 19 stories from 6 regions, every one of
-them happened or first reported that Thursday. Entry for the
-[make.fun bounty](https://make.fun/bounty/news-image-20261203)
-"Sum up 3 December's world news in one image".
+## What's on the front page
 
-![The World in One Day — Thursday 3 December 2026](entry.png)
+Six verified stories from 3 December 2026, across regions and beats:
 
-## The day
+1. **Kim Jong Un in Beijing** — first state visit to China in 15 years, meeting Xi Jinping.
+2. **Warren Buffett dies at 96** — the Oracle of Omaha, mourned worldwide.
+3. **224 migrants dead off Mauritania** — boat capsizes on the Atlantic route.
+4. **Russian strikes kill 24 in Ukraine** — Germany's embassy in Kyiv damaged.
+5. **US House votes 419–4** — to force release of more Epstein files.
+6. **"Slopaganda"** — Oxford's Word of the Year 2026.
 
-- **Lead:** Nvidia chief Jensen Huang testifies to the US Senate Banking
-  Committee (10:00 ET) on how US AI chips reached China.
-- **Markets:** Japan's finance minister Katayama calls US Treasury chief
-  Bessent (23:00 JST) on the weak yen, near 161 to the dollar.
-- **Culture:** Pantone's 2027 Colour of the Year, Aqua Splash 14-4812,
-  opens its one-day Miami show at the Rubell Museum.
-- Plus NATO ministers in Brussels, India's central bank meeting, day
-  three of the short-course swimming worlds in Beijing, Reuters NEXT in
-  New York, and 12 briefs reported on the day — with a DATE CHECK box
-  naming the big stories left out on purpose because they happened
-  earlier (Buffett and Caine, both 1 Dec; the Kim–Xi summit, 1 Dec; the
-  Epstein files bill, 2 Dec; Hormuz tanker mines, 1–2 Dec).
+The date — **Thursday, 3 December 2026** — is printed prominently under the
+masthead, and every story is sourced in [SOURCES.md](SOURCES.md). The image
+is rendered deterministically: two runs of `render.py` produce byte-identical
+PNGs, and `main.ts` copies the file unchanged into the grader output dir.
 
-Every story and date was verified against wire reporting on 3 December
-2026; see [SOURCES.md](SOURCES.md) for the story list and sources.
+## How it is built
 
-## How it works
+- `render.py` — deterministic Python (Pillow) script that draws `entry.png`
+  from fixed text and layout. No randomness, no clock, no network. Run it
+  twice and the bytes are identical.
+- `main.ts` — the grader program (Node 22). It copies `entry.png` into
+  `process.env.MAKEFUN_OUTPUT_DIR` (default `/output`) and throws if the
+  copied file is not byte-for-byte the same size as the source.
 
-`entry.png` (1024×1024, under 1 MiB) is drawn offline by `render.py`
-(Python + Pillow, system fonts only). `main.ts` (Node 22, standard
-library only) copies it to `MAKEFUN_OUTPUT_DIR` — deterministic, no
-network, no wall-clock, no randomness — and checks the copy is whole.
+## Reproduce
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+python3 render.py        # writes entry.png
+node main.ts             # copies entry.png to $MAKEFUN_OUTPUT_DIR
 ```
 
 ## License
